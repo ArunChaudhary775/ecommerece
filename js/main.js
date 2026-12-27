@@ -1,11 +1,25 @@
-const API = "  YOUR'S API";
-const CATEGORY_API = "CATOGARY API";
+const API = "  https://dummyjson.com/products?limit=0";
+const CATEGORY_API = "https://dummyjson.com/products/categories";
 const productsContainer = document.querySelector("#products-container");
 const categoryFilters = document.querySelector("#category-filters");
 const searchInput = document.querySelector("#search-input");
 const wishlistCount = document.querySelector("#wishlist-count");
 const cartCount = document.querySelector("#cart-count");
 const cartContainer = document.querySelector("#cart-container");
+const header = document.getElementById("main-header");
+
+
+if (header) {
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            header.classList.remove("bg-white");
+            header.classList.add("bg-slate-400", "shadow-lg");
+        } else {
+            header.classList.remove("bg-slate-400", "shadow-lg");
+            header.classList.add("bg-white");
+        }
+    });
+}
 
 let allCategories = [];
 
